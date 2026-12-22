@@ -1,4 +1,4 @@
-# SalaryShield India v1.0
+# SalaryShield India v2.0
 A free bilingual, local-only payroll estimator for Indian employees. No account, analytics, server, or external dependencies. Open index.html locally or enable GitHub Pages (Settings → Pages → Deploy from a branch → main / root).
 
 ## Features
@@ -12,10 +12,16 @@ English/Tamil interface, overtime, employee EPF and ESI, take-home estimate, ill
 - Net = gross including OT − employee PF − employee ESI − other deductions. Comparison = actual minus estimated net. Each component rounded to paise; statutory/employer rounding can differ.
 
 ## Testing
-Run `node --test payroll.test.js` with Node 22. Tests verify arithmetic and validation, not legal compliance. Browser/device and Tamil linguistic review remain pending.
+Run `node --test payroll.test.js` with Node 22. Tests verify arithmetic and validation, not legal compliance. Browser smoke checks were blocked by the execution environment. Browser, device and independent Tamil review remain pending.
 
 ## Contributing
 Report reproducible issues using synthetic values only. Include official rule sources, effective dates and tests for changes. Never share payslips or identifiers publicly. No claim of actual adoption or official endorsement.
 
 ## License
 MIT (retain the existing repository LICENSE).
+
+## Version 2.0 upgrade
+Responsive dashboard, accessible salary composition bar with numeric legend, CSV export including inputs and results, browser Print / Save PDF, required-input validation. Reports are local files containing salary data; handle privately. PDF output depends on the browser print dialog. No new dependencies. Upload the six root files to the existing repository; keep LICENSE, .gitignore and existing workflow. The workflow in this archive is optional if already installed.
+
+## Additional rule review (2026-12-22)
+[Ministry FAQ dated 16 March 2026](https://www.labour.gov.in/static/uploads/2026/03/a4ccf4c6d97c4f1f36a6d83f8c64213d.pdf) discusses the revised wage definition, ESI coverage threshold of ₹21,000 at that date, and fixed-term gratuity eligibility. These are not automatically applied. EPFO portal reports a revision from ₹15,000 to ₹25,000; effective date and individual applicability not established in this release. ESI contribution rate, current gratuity cap and rounding requirements require further independent confirmation. The ₹20 lakh cap is an illustrative assumption, not a verified current universal limit. No claim of statutory compliance.
