@@ -1,27 +1,38 @@
-# SalaryShield India v2.0
-A free bilingual, local-only payroll estimator for Indian employees. No account, analytics, server, or external dependencies. Open index.html locally or enable GitHub Pages (Settings → Pages → Deploy from a branch → main / root).
+# Namma Salary – நம்ம சம்பளம் (v4.0.4)
 
-## Features
-English/Tamil interface, overtime, employee EPF and ESI, take-home estimate, illustrative gratuity and manual payslip comparison. Enter eligible wage bases and applicable rates yourself; this is not a compliance engine. Gross excludes overtime; ESI and PF bases must include any applicable components. Enter other deductions including taxes manually. No automatic coverage, minimum wage, tax, or employer contribution calculation.
+**My Salary. My Language.** Born in Tamil Nadu. Built for India.
 
-## Formula notes and sources (reviewed 2026-12-22)
-- Overtime = monthly applicable wage / normal paid hours × overtime hours × multiplier. Confirm entitlement, divisor and rate for your employment under applicable rules. [Labour Codes](https://www.labour.gov.in/offerings/schemes-and-services/details/labour-codes-gzNzQzMtQWa).
-- EPF = min(eligible wage, user-specified cap) × employee rate; zero cap means uncapped. Historical standard 12%, certain establishments 10%. [EPFO annual report](https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/08/Annual_Report_2023-24.pdf). The [EPFO portal](https://unifiedportal-emp.epfindia.gov.in/epfo/) mentions a revised ceiling; no current ceiling is assumed here. Confirm the effective rule and coverage with EPFO.
-- ESI = eligible contribution wages × entered employee rate. No rate is preselected because current applicable rate and exceptions were not independently verified. Consult [ESIC](https://www.esic.gov.in/).
-- Gratuity illustration = last applicable monthly wages × 15/26 × completed years (round up only if additional service exceeds six months), capped at ₹20 lakh. See [Ministry FAQ](https://www.labour.gov.in/static/uploads/2026/11/da640b1558a315e81e22ce5ac12f463f.pdf). Whole-month input cannot distinguish partial months. This formula assumes ordinary eligible monthly-rated employment; fixed-term, seasonal, death, disability and other exceptions are not handled. Eligibility is not determined.
-- Net = gross including OT − employee PF − employee ESI − other deductions. Comparison = actual minus estimated net. Each component rounded to paise; statutory/employer rounding can differ.
+Formerly SalaryShield India and My Salary. Public-facing name updated; existing repository and website URL remain unchanged. Includes the v4.0.1 voice-loading fix.
 
-## Testing
-Run `node --test payroll.test.js` with Node 22. Tests verify arithmetic and validation, not legal compliance. Browser smoke checks were blocked by the execution environment. Browser, device and independent Tamil review remain pending.
+A free, trilingual, privacy-first payroll education tool for Indian employees. No account, paid hosting, analytics or external script dependencies. English, Tamil and Hindi interface, responsive dashboard, and simple questions rather than compulsory payroll jargon.
 
-## Contributing
-Report reproducible issues using synthetic values only. Include official rule sources, effective dates and tests for changes. Never share payslips or identifiers publicly. No claim of actual adoption or official endorsement.
+**Website:** https://srinivasannew18-maker.github.io/salaryshield-india/
 
-## License
-MIT (retain the existing repository LICENSE).
+## Use the calculator
 
-## Version 2.0 upgrade
-Responsive dashboard, accessible salary composition bar with numeric legend, CSV export including inputs and results, browser Print / Save PDF, required-input validation. Reports are local files containing salary data; handle privately. PDF output depends on the browser print dialog. No new dependencies. Upload the six root files to the existing repository; keep LICENSE, .gitignore and existing workflow. The workflow in this archive is optional if already installed.
+- **Quick calculate:** enter only monthly basic pay. The app demonstrates employee PF at 12% of that amount without a cap, shows 12 months of contributions at the same pay, and shows basic pay minus that example PF. These are not actual take-home pay or PF account balance. No interest, employer contributions, allowances, income tax or ESI are inferred.
+- **Check payslip:** enter total earnings (including overtime) and total deductions from one payslip. Optionally compare its net amount or the matching bank credit. Net = earnings minus deductions; a mismatch is not proof of underpayment.
+- **More details:** manually enter separate OT, PF and ESI wage bases, rates, hours, other deductions and optional gratuity details. Defaults are sample settings, not an eligibility decision. Check all settings, including wage caps and rate exemptions. Zero PF/ESI wage base means no estimated deduction in that calculation. Gratuity estimate is separate from monthly pay and assumes the ordinary 15/26 formula and a user-confirmed eligibility basis; exceptions and current limits must be checked.
+- **Optional import:** paste amount-only lines (e.g. `Gross: 15000`, `Total deductions: 1200`, `Net pay: 13800` on separate lines). Only recognized labels are extracted; review the results. Photo OCR uses the native `TextDetector` API when available; it is not supported by most desktop browsers. No server OCR fallback. The file is processed in the browser; the app does not upload it. Do not paste identifying details. Import clears previous payslip totals to avoid mixing payslips.
+- **Voice:** optional English, Tamil and Hindi speech input accepts recognized numeric digits (including Tamil and Devanagari numerals). It requires explicit confirmation because the browser may send audio to its speech service. Read-aloud uses the selected language (en-IN, ta-IN or hi-IN) and requires a matching browser/system voice. Hindi translations have not had independent review. Neither is required to use the calculator.
+- CSV download and browser Print / Save as PDF are available in the payslip and detailed modes. Reports are estimates; not official payslips.
 
-## Additional rule review (2026-12-22)
-[Ministry FAQ dated 16 March 2026](https://www.labour.gov.in/static/uploads/2026/03/a4ccf4c6d97c4f1f36a6d83f8c64213d.pdf) discusses the revised wage definition, ESI coverage threshold of ₹21,000 at that date, and fixed-term gratuity eligibility. These are not automatically applied. EPFO portal reports a revision from ₹15,000 to ₹25,000; effective date and individual applicability not established in this release. ESI contribution rate, current gratuity cap and rounding requirements require further independent confirmation. The ₹20 lakh cap is an illustrative assumption, not a verified current universal limit. No claim of statutory compliance.
+## Run locally
+
+Extract all files to one directory and open `index.html` in a modern browser. Alternatively serve the directory via a local static server. No build or npm installation required. Tests: `node --test payroll.test.js` (Node.js 22 recommended). `simple.js` retains the v3 beginner calculation for regression tests. The obsolete `guide.js` from v3 is no longer used and may be removed; it does not need to be deleted for this upgrade.
+
+## Deploy the update
+
+Upload all seven files in this ZIP to the root of the existing repository (main branch), replacing their previous versions. Keep LICENSE, .gitignore and `.github/workflows/test.yml` already in GitHub. Commit `Release Namma Salary v4.0.4`. GitHub Pages should rebuild automatically. Verify the two latest workflows and check the live page before creating a release tag `v4.0.4`.
+
+## Sources and limitations
+
+Official reference links (reviewed 22 December 2026):
+- EPFO employer portal: https://unifiedportal-emp.epfindia.gov.in/epfo/ (announces a wage ceiling revision; no ceiling is automatically inferred).
+- EPFO annual report 2023–24, contribution section: https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/08/Annual_Report_2023-24.pdf (historical general 12% reference, exceptions exist).
+- ESIC annual report 2024–25: https://esic.gov.in/attachments/publicationfile/Annual_Report_2024_2025_1768556111.pdf (historical 0.75% employee rate reference; current coverage and exemptions require confirmation).
+- Ministry of Labour and Employment labour codes and FAQs: https://www.labour.gov.in/offerings/schemes-and-services/details/labour-codes-gzNzQzMtQWa (verify applicable wage definitions and rules).
+
+This release is not certified for statutory compliance. It does not infer eligibility or current statutory caps, verify current state/company payroll rules, calculate income tax, or determine legal entitlement. Tamil and Hindi wording have not had independent native-language review. Prior-version automated calculation tests and Chromium desktop/mobile viewport checks cover core workflows, not real voice recognition, native OCR, all browsers or legal correctness. The prior browser test uses an inline copy of the same source because direct file/URL navigation is restricted in the test environment. Hosting and release publication must be completed by the maintainer.
+
+MIT license — see the existing repository LICENSE. Contributions and issue reports are welcome; use fictional/redacted salary amounts only. Do not submit employee personal information.

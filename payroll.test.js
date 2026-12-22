@@ -4,3 +4,27 @@ test('negative net is retained',()=>assert.equal(calculate({...p,other:40000}).n
 test('zero overtime',()=>assert.equal(calculate({...p,otHours:0}).ot,0));
 test('invalid ESI rate',()=>assert.throws(()=>calculate({...p,esiRate:101})));
 test('invalid multiplier',()=>assert.throws(()=>calculate({...p,multiplier:0})));
+const simpleV3=require('./simple.js').simple;
+require('node:test')('beginner sample',()=>require('node:assert/strict').deepEqual(simpleV3(10000,500,600,75,100),{gross:10500,deductions:775,net:9725}));
+require('node:test')('beginner rejects unknown',()=>require('node:assert/strict').throws(()=>simpleV3(10000,NaN,0,0,0)));
+require('node:test')('beginner zero deductions',()=>require('node:assert/strict').equal(simpleV3(8000,0,0,0,0).net,8000));
+
+const {quick,check,parseSlip}=require('./payroll.js');
+const v4test=require('node:test'), v4assert=require('node:assert/strict');
+v4test('quick 25000',()=>v4assert.deepEqual(quick(25000),{basic:25000,pf:3000,annual:36000,remaining:22000}));
+v4test('quick low salary',()=>v4assert.equal(quick(8000).remaining,7040));
+v4test('quick zero',()=>v4assert.equal(quick(0).pf,0));
+v4test('quick rejects missing',()=>v4assert.throws(()=>quick('')));
+v4test('quick rejects negative',()=>v4assert.throws(()=>quick(-1)));
+v4test('quick rejects infinity',()=>v4assert.throws(()=>quick(Infinity)));
+v4test('quick rejects too large',()=>v4assert.throws(()=>quick(1e9)));
+v4test('quick rounds',()=>v4assert.equal(quick(1234.56).pf,148.15));
+v4test('check exact',()=>v4assert.deepEqual(check(15000,1200,13800),{gross:15000,deductions:1200,net:13800,difference:0}));
+v4test('check difference sign',()=>v4assert.equal(check(15000,1200,13000).difference,-800));
+v4test('check missing actual',()=>v4assert.equal(check(10000,500,'').difference,null));
+v4test('check negative net visible',()=>v4assert.equal(check(100,200,'').net,-100));
+v4test('check rejects missing deduction',()=>v4assert.throws(()=>check(100,'','')));
+v4test('parse known lines',()=>v4assert.deepEqual(parseSlip('Basic: 10,000\nGross: 15,000\nTotal deductions: 1,200\nNet pay: 13,800'),{basic:10000,gross:15000,deductions:1200,actual:13800}));
+v4test('parse ignores personal and unknown lines',()=>v4assert.deepEqual(parseSlip('ID: 12345\nPF: 600'),{}));
+v4test('parse duplicate conflicting gross',()=>v4assert.equal(parseSlip('Gross: 15000\nGross: 16000').gross,null));
+v4test('parse Tamil',()=>v4assert.equal(parseSlip('அடிப்படை சம்பளம்: 8000').basic,8000));
