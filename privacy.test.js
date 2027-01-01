@@ -56,3 +56,39 @@ test('security: manual clear, page exit, cache restoration and idle reset fire',
   timer.fn();assert.equal(s.clearCount(),4);
   s.docEmit('input');s.advance(300000);s.docEmit('visibilitychange');assert.equal(s.clearCount(),5);
 });
+
+test('employee education: local scripts, five-language content and safe navigation',()=>{
+  for(const p of ['employee-health','employee-benefits']){
+    const html=read(p+'.html'),js=read(p+'.js');
+    new vm.Script(js,{filename:p+'.js'});
+    assert.match(html,/connect-src 'none'/);
+    assert.match(html,/form-action 'none'/);
+    assert.match(html,/script-src 'self'/);
+    assert.ok(html.includes('src="'+p+'.js"'));
+    assert.doesNotMatch(js,/\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|indexedDB|sendBeacon|WebSocket)\b|document\.cookie/);
+    assert.match(js,/localService===true/);
+    const json=js.match(/const D=(\{[^\n]+\});\n/);
+    assert.ok(json,p+' public content');
+    const d=JSON.parse(json[1]);
+    const validateStrings=x=>{assert.equal(x.length,5);assert.ok(x.every(v=>typeof v==='string'&&v.trim()))};
+    if(p==='employee-health'){
+      assert.equal(d.shifts.length,3);
+      assert.deepEqual(d.shifts.map(x=>x.hours),['06:00–14:00','14:00–22:00','22:00–06:00']);
+      for(const shift of d.shifts){
+        validateStrings(shift.name);
+        const [start,end]=shift.sleep.split('–').map(x=>{const [h,m]=x.split(':').map(Number);return h*60+m});
+        assert.equal((end-start+1440)%1440,480);
+        for(const [,text] of shift.steps)validateStrings(text);
+      }
+      for(const c of d.cards){validateStrings(c[1]);validateStrings(c[2])}
+      Object.values(d.labels).forEach(validateStrings);
+    }else{
+      assert.equal(d.cards.length,8);
+      for(const c of d.cards){validateStrings(c.slice(0,5));validateStrings(c[5]);assert.equal(new URL(c[6]).protocol,'https:')}
+      Object.values(d.ui).forEach(validateStrings);
+    }
+    assert.ok(read('index.html').includes(p+'.html'));
+    assert.ok(read('employee-hub.html').includes(p+'.html'));
+    assert.ok(read('sitemap.xml').includes(p+'.html'));
+  }
+});
