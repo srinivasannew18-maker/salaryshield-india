@@ -2,6 +2,9 @@
 
 **My Salary. My Language.** Born in Tamil Nadu. Built for India.
 
+**Empowering Every Employee.**  
+#BornInTamilNaduBuiltForIndia
+
 Formerly SalaryShield India and My Salary. Public-facing name updated; existing repository and website URL remain unchanged. Includes the v4.0.1 voice-loading fix.
 
 A free, trilingual, privacy-first payroll education tool for Indian employees. No account, paid hosting, analytics or external script dependencies. English, Tamil and Hindi interface, responsive dashboard, and simple questions rather than compulsory payroll jargon.
