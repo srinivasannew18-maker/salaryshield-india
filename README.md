@@ -8,6 +8,20 @@ A free, trilingual, privacy-first payroll education tool for Indian employees. N
 
 **Website:** https://srinivasannew18-maker.github.io/salaryshield-india/
 
+## Employee Hub (January 2027)
+
+[Open the Employee Hub](https://srinivasannew18-maker.github.io/salaryshield-india/employee-hub.html).
+
+- Five-language employee guide and editorial updates (English, Tamil, Hindi, Telugu, Kannada). Original payroll calculator remains in three languages.
+- Five additional educational calculators: salary increment, approved overtime, illustrative gratuity, emergency savings runway and final settlement. Confirm applicable rules and inputs; outputs are not legal entitlements.
+- Official-source news with publication date, last checked date and implementation status. The public `employee-updates.json` feed distinguishes reported developments from proposals and work in progress. No claim of fresh news if it cannot be verified.
+- Public text read-aloud requires a matching device speech voice. No private salary information is included in audio. Translations need independent native-language review.
+- No login, tracking or paid API dependency. Please report corrections with fictional or redacted data in GitHub issues.
+
+### Contributing news
+
+Use primary government sources, keep event dates distinct from editorial check dates, include source URLs, and never present an announced benefit as already available. Keep all five translations aligned. If no new verified release is found, preserve existing dated items and set `newToday: false` with an honest `checkedOn` date. If sources cannot be checked, do not advance `checkedOn`.
+
 ## Use the calculator
 
 - **Quick calculate:** enter only monthly basic pay. The app demonstrates employee PF at 12% of that amount without a cap, shows 12 months of contributions at the same pay, and shows basic pay minus that example PF. These are not actual take-home pay or PF account balance. No interest, employer contributions, allowances, income tax or ESI are inferred.
