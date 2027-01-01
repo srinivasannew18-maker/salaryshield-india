@@ -53,12 +53,12 @@ test('employee hub JavaScript syntax and navigation',()=>{
   const main=fs.readFileSync(__dirname+'/index.html','utf8');
   assert.match(main,/employee-hub\.html#pro-tips/);
   assert.match(hub,/id="pro-tips"/);
-  const scripts=[...hub.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-  assert.ok(scripts.length>0);for(const x of scripts)new vm.Script(x[1]);
+  assert.match(hub,/<script defer src="employee-hub\.js"><\/script>/);
+  new vm.Script(fs.readFileSync(__dirname+'/employee-hub.js','utf8'));
 });
 test('employee tips unlock at 06:00 India time',()=>{
   const fs=require('node:fs'),vm=require('node:vm');
-  const hub=fs.readFileSync(__dirname+'/employee-hub.html','utf8');
+  const hub=fs.readFileSync(__dirname+'/employee-hub.js','utf8');
   const match=hub.match(/function availableTips\(\)\{[^\n]+\}/);
   assert.ok(match);
   const data=JSON.parse(fs.readFileSync(__dirname+'/employee-tips.json','utf8'));
