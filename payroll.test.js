@@ -28,3 +28,41 @@ v4test('parse known lines',()=>v4assert.deepEqual(parseSlip('Basic: 10,000\nGros
 v4test('parse ignores personal and unknown lines',()=>v4assert.deepEqual(parseSlip('ID: 12345\nPF: 600'),{}));
 v4test('parse duplicate conflicting gross',()=>v4assert.equal(parseSlip('Gross: 15000\nGross: 16000').gross,null));
 v4test('parse Tamil',()=>v4assert.equal(parseSlip('அடிப்படை சம்பளம்: 8000').basic,8000));
+
+
+test('employee tips schema and uniqueness',()=>{
+  const fs=require('node:fs');
+  const d=JSON.parse(fs.readFileSync(__dirname+'/employee-tips.json','utf8'));
+  assert.equal(d.version,1);assert.equal(d.goal,365);
+  assert.deepEqual(d.languageOrder,['en','ta','hi','te','kn']);
+  assert.ok(d.tips.length>=7&&d.tips.length<=365);
+  for(const key of ['id','date','topic'])assert.equal(new Set(d.tips.map(x=>x[key])).size,d.tips.length);
+  for(const [j,x] of d.tips.entries()){
+    assert.equal(x.id,j+1);assert.match(x.date,/^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(new Date(x.date+'T00:00:00Z').toISOString().slice(0,10),x.date);
+    assert.ok(typeof x.topic==='string'&&x.topic.length>0);
+    for(const key of ['title','action']){
+      assert.equal(x[key].length,5);assert.ok(x[key].every(s=>typeof s==='string'&&s.trim().length>0));
+    }
+    if(x.source){const u=new URL(x.source.url);assert.equal(u.protocol,'https:');assert.ok(u.hostname.endsWith('.gov.in'));assert.ok(x.source.name);}
+  }
+});
+test('employee hub JavaScript syntax and navigation',()=>{
+  const fs=require('node:fs'),vm=require('node:vm');
+  const hub=fs.readFileSync(__dirname+'/employee-hub.html','utf8');
+  const main=fs.readFileSync(__dirname+'/index.html','utf8');
+  assert.match(main,/employee-hub\.html#pro-tips/);
+  assert.match(hub,/id="pro-tips"/);
+  const scripts=[...hub.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  assert.ok(scripts.length>0);for(const x of scripts)new vm.Script(x[1]);
+});
+test('employee tips unlock at 06:00 India time',()=>{
+  const fs=require('node:fs'),vm=require('node:vm');
+  const hub=fs.readFileSync(__dirname+'/employee-hub.html','utf8');
+  const match=hub.match(/function availableTips\(\)\{[^\n]+\}/);
+  assert.ok(match);
+  const data=JSON.parse(fs.readFileSync(__dirname+'/employee-tips.json','utf8'));
+  const get=iso=>vm.runInNewContext(match[0]+';availableTips().map(x=>x.id).join(",")',{Date:class extends Date{static now(){return Date.parse(iso)}},tipFeed:data,validTip:()=>true});
+  assert.equal(get('2027-01-02T00:29:59Z'),'1');
+  assert.equal(get('2027-01-02T00:30:00Z'),'2,1');
+});
