@@ -18,6 +18,15 @@ A free, trilingual, privacy-first payroll education tool for Indian employees. N
 - Public text read-aloud requires a matching device speech voice. No private salary information is included in audio. Translations need independent native-language review.
 - No login, tracking or paid API dependency. Please report corrections with fictional or redacted data in GitHub issues.
 
+### Daily Employee Pro Tips
+
+[Read today's pro tip](https://srinivasannew18-maker.github.io/salaryshield-india/employee-hub.html#pro-tips).
+
+- A 365-topic editorial goal, starting with seven dated tips. New tips are displayed from 06:00 India time on their scheduled date; previous tips remain available in the archive. If today's tip is absent, the most recent available tip is labelled with its actual date. No claim that 365 tips are already published.
+- All tips have a title and practical action in English, Tamil, Hindi, Telugu and Kannada; public text can be read aloud with a matching device voice. Language quality requires independent review.
+- `employee-tips.json` uses schema version 1: goal 365, languageOrder [en, ta, hi, te, kn], tips with unique integer id (1–365), ISO date, unique topic slug, five-element title/action arrays, and source null or {name,url}. Where benefits or legal rules are mentioned, verify the exact current official source and include its HTTPS government URL. Avoid unverified entitlements, financial guarantees and personal data. Never overwrite existing tips casually.
+- The daily editorial task adds new unique topics after the seed week, subject to source verification and GitHub availability. No user tracking.
+
 ### Contributing news
 
 Use primary government sources, keep event dates distinct from editorial check dates, include source URLs, and never present an announced benefit as already available. Keep all five translations aligned. If no new verified release is found, preserve existing dated items and set `newToday: false` with an honest `checkedOn` date. If sources cannot be checked, do not advance `checkedOn`.
