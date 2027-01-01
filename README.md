@@ -39,6 +39,14 @@ A free, trilingual, privacy-first payroll education tool for Indian employees. N
 - `employee-tips.json` uses schema version 1: goal 365, languageOrder [en, ta, hi, te, kn], tips with unique integer id (1–365), ISO date, unique topic slug, five-element title/action arrays, and source null or {name,url}. Where benefits or legal rules are mentioned, verify the exact current official source and include its HTTPS government URL. Avoid unverified entitlements, financial guarantees and personal data. Never overwrite existing tips casually.
 - The daily editorial task adds new unique topics after the seed week, subject to source verification and GitHub availability. No user tracking.
 
+### Employee Health & Growth Centre
+
+[Open the centre](https://srinivasannew18-maker.github.io/salaryshield-india/employee-health.html). Example meal and sleep schedules for 06:00–14:00, 14:00–22:00 and 22:00–06:00 shifts, with special night-shift guidance, mental wellbeing, fatigue and safe travel, career development, safe production, HR communication and people-first management. Occupational health sources are linked; schedules are illustrations and not medical prescriptions. No health data is collected. Five languages, on-device read-aloud where supported.
+
+### Employee benefits explained
+
+[Read the benefits guide](https://srinivasannew18-maker.github.io/salaryshield-india/employee-benefits.html). Eight multilingual guides cover EPF, VPF, EPS, EDLI, gratuity, ESI, UAN/nomination/claims and tax/other schemes. Includes simple numerical examples, official references and 2026 coverage changes. Individual eligibility and actual rates must be checked. This is general education, not personalized investment, legal, tax or medical advice. No personal information requested.
+
 ### Contributing news
 
 Use primary government sources, keep event dates distinct from editorial check dates, include source URLs, and never present an announced benefit as already available. Keep all five translations aligned. If no new verified release is found, preserve existing dated items and set `newToday: false` with an honest `checkedOn` date. If sources cannot be checked, do not advance `checkedOn`.
